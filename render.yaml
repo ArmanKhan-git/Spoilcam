@@ -1,0 +1,22 @@
+# Render Blueprint: New + > Blueprint > pick this repo. Creates the SpoilCheck API web service.
+services:
+  - type: web
+    name: spoilcheck-api
+    runtime: python
+    plan: free
+    rootDir: Backend
+    # models (~160 MB) are downloaded from Hugging Face at build time, not on every start
+    buildCommand: pip install --no-cache-dir -r requirements.txt && python -m app.model_store
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1 --no-access-log
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: SPOILCHECK_THREADS
+        value: "1"
+      # glibc malloc: fewer memory arenas = less wasted RAM on a 512 MB instance
+      - key: MALLOC_ARENA_MAX
+        value: "2"
+      # set this to your Vercel URL after the frontend is deployed, e.g. https://spoilcheck.vercel.app
+      - key: ALLOWED_ORIGINS
+        value: "*"

@@ -1,0 +1,13 @@
+# CPU-only PyTorch wheels (no CUDA): much smaller download and install on Render
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.5.1+cpu
+torchvision==0.20.1+cpu
+timm==1.0.11
+scikit-learn==1.6.1
+joblib
+numpy<2.3
+pillow
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+python-multipart==0.0.17
+huggingface_hub
