@@ -5,6 +5,7 @@ B.Tech CSE final-year project (BTKIT Dwarahat). Classifies produce as **fresh or
 This README records the project's state, what was found during review, and what's next, so work can resume in a new session without re-deriving anything.
 
 **Link:** https://spoilcam.vercel.app/
+
 **Current state (22 Nov 2026):** v2 models trained on the fixed dataset and **deployed** in `Backend/Models/`. v1 models kept in `Backend/Models/v1_backup/`. Full v1 → v2 comparison: [SpoilCheck_v1_vs_v2.md](SpoilCheck_v1_vs_v2.md).
 
 **Quick start (fresh clone):** run `Backend\run.bat` (API on http://127.0.0.1:8000), then in `Frontend/` run `npm install` and `npm run dev` and open http://localhost:5173. **Cloud:** backend on Render, frontend on Vercel, see §14. The trained model weights are not in this repo (GitHub's 100 MB file limit); they are hosted at **[huggingface.co/ArmanKhan01/SpoilCheck-Models](https://huggingface.co/ArmanKhan01/SpoilCheck-Models)** and downloaded into `Backend/Models/` automatically on first start (`Backend/app/model_store.py`). The TR-6 dataset is not included either; without it the tester still works, only "Load sample" is unavailable. The report, slides and v1 notes referenced below are kept locally and are not in the repo.
